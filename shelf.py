@@ -83,33 +83,3 @@ def choice(on=""):
 
   return act("choice", here, controlled(ear))
 
-
-IDLE = 270
-IDLE_TOKENS = 150_000
-
-
-def idled(on=""):
-  def ear(id):
-    yield "started", id
-    last, timer, pending, before = "", "", "", set()
-    while True:
-      match (yield {id, (here := scope(id))} | {x for x in (timer, pending) if x}):
-        case ("reply", about, *_) if question(("reply", about)) and scope(about) == here and not pending:
-          last, timer = about, str(wait(IDLE, here, on=here))
-        case ("done", about, *_) if about == timer:
-          timer = ""
-          match peek(last):
-            case (_, _, (int() as tokens, *_), _) if tokens >= IDLE_TOKENS and not any(
-              not over(x[1]) for kind in ("reply", "run", "jump", "choice") for x in transcript(here, kind)[-20:]
-            ):
-              before = {x[1] for x in transcript(here) if question(x)}
-              pending = str(choice(on=here))
-        case ("done", about, _, value) if about == pending:
-          pending = ""
-          match value:
-            case ([*listed], str() as summary):
-              ids = [i for i in listed if isinstance(i, str) and scope(i)]
-              kept = before
-              compact([lambda acts: take(*ids, *[a[1] for a in acts if a[1] not in kept and not under(a[1], about)])(acts), latest()], summary.strip(), here)
-
-  return act("idled", on, controlled(ear))
