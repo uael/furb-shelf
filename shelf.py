@@ -79,7 +79,7 @@ def choice(on=""):
         break
       if head((yield from answer(str(bash(CAPTURED, show=HIDDEN, ok=True, on=here))))) not in ("", before):
         break
-    yield "done", id, (yield from answer(str(prompt("tuple", BRIEF, to=to, on=here))))
+    yield "done", id, (yield from answer(str(prompt("tuple", briefed(here), to=to, on=here))))
 
   return act("choice", here, controlled(ear))
 
