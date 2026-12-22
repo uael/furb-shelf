@@ -74,8 +74,10 @@ def choice(on=""):
     probe, learned = str(bash(CAPTURED, show=HIDDEN, ok=True, on=here)), str(skill("learn", on=here))
     before = head((yield from answer(probe)))
     yield from answer(learned)
+    # A crossing starts this act again while the capture that it asked before can still be open on the chain.
+    asked = [a[1] for a in transcript(here, "prompt") if a[5] == CAPTURE and not over(a[1])][-1:]
     for message in (CAPTURE, RECAPTURE):
-      if isinstance((yield from answer(str(prompt(str, message, to=to, on=here)))), BaseException):
+      if isinstance((yield from answer(asked.pop() if asked else str(prompt(str, message, to=to, on=here)))), BaseException):
         break
       if head((yield from answer(str(bash(CAPTURED, show=HIDDEN, ok=True, on=here))))) not in ("", before):
         break
