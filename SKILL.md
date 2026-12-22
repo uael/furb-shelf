@@ -1,9 +1,6 @@
 ---
 name: shelf
 description: Keeps the learnings of a person with each chain of furb. Use when a chain must capture what it holds with the skill learn before each compaction, and load the skills that name its folder.
-metadata:
-  furb-word: shelf.py
-  furb-life: await followed()
 ---
 Shelf keeps the learnings of a person with each chain of furb, as Shelf does in Pi.
 - `followed()`, at the birth of each chain, loads each skill of `~/.agents/skills` whose metadata `github` names the

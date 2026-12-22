@@ -1,0 +1,3 @@
+name = "shelf"
+word = "shelf.py"
+life = "await followed()"
