@@ -1,3 +1,4 @@
 name = "shelf"
 word = "shelf.py"
+interface = "shelf.pyi"
 life = "await followed()"

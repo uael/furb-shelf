@@ -5,8 +5,9 @@ A [furb](https://github.com/uael/furb) kit that keeps the learnings of a person 
 - Before each compaction, the chain loads the skill `learn`, captures what it holds from its own context, and commits
   the capture. Shelf checks that commit, and asks once again when it is missing. Then the chain chooses what the
   compaction keeps.
-- When a chain starts, it loads each skill of `~/.agents/skills` whose metadata `github` names the organization, the
-  repository or the branch of the folder of the chain, each after its parent.
+- When a chain starts, it reads the name of each skill of `~/.agents/skills` whose metadata `github` names the
+  organization, the repository or the branch of the folder of the chain, each after its parent. It loads those that its
+  task needs with `skill(name)`, so no chain pays for a skill that it does not use.
 
 ## Install
 

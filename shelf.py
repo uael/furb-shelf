@@ -52,13 +52,13 @@ async def followers(on=""):
 
 
 async def followed(on=""):
-  for name in await followers(on):
-    await skill(name, on=on)
+  if names := await followers(on):
+    debug(t"These skills name this folder. Load with skill(name), before you begin a task, each one that the task needs, and no other: {', '.join(names)}")
 
 
 def choice(on=""):
   here = on or scope(acting())
-  wrote = [str(a[4]) for a in transcript(here, "reply") if isinstance(peek(a[1]), tuple) and not operated(str(a[4]))]
+  wrote = [to for a in transcript(here, "reply") if isinstance(peek(a[1]), tuple) and not operated(to := str(a[4]))]
   to = wrote[-1] if wrote else module(here)["actor"]
 
   def ear(id):
