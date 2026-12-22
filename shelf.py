@@ -6,7 +6,7 @@ SKILLS = f"{LEARNINGS}/skills/"
 
 CAPTURE = f"""Before this compaction, capture this chain with the skill learn, which this chain just loaded: follow its whole Capture, in as many words as it needs, with its step 4: remove with code, such as a def of a tool, the largest cost that repeated in this chain, and commit that change with the capture.
 - The session id is the name of the folder of $TMPDIR, which is the scratch folder of this record: `basename "$TMPDIR"`.
-- The span starts after the act that the line `captured until` of the last commit of {LEARNINGS} for this session names, else at the start of the record. A compaction replaced the earlier part of this chain: with src = get(scope(acting()))[5], transcript(src) and turns(src) give the acts and the turns of the chain that it came from, and so on back.
+- The chains of a record share this session: the span starts after the last act of this chain, or of a chain that it came from, that a line `captured until` of a commit of {LEARNINGS} for this session names, else at the start of the first of them. A compaction replaced the earlier part of this chain: with src = get(scope(acting()))[5], transcript(src) and turns(src) give the acts and the turns of the chain that it came from, and so on back.
 - The line is captured until "<id of the last act of this chain before this prompt>", as captured until "bash75".
 - Commit and push in {LEARNINGS} as learn says, and ask no one.
 Then close this prompt with the hash of that commit. The choice of what the compaction keeps comes in a prompt of its own."""
